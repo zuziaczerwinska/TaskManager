@@ -1,0 +1,116 @@
+@model List<TaskManager.Models.Zadanie>
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using TaskManager.Models
+
+@{
+    ViewData["Title"] = "Moje zadania";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Moje zadania</h1>
+    <a class="btn btn-primary" asp-action="Dodaj">+ Dodaj zadanie</a>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label class="form-label">Status</label>
+        <select name="status" class="form-select">
+            <option value="">(Wszystkie)</option>
+            @foreach (var item in (List<SelectListItem>)ViewBag.Statusy)
+            {
+                <option value="@item.Value" selected="@item.Selected">@item.Text</option>
+            }
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Kategoria</label>
+        <select name="kategoriaId" class="form-select" asp-items="(SelectList)ViewBag.Kategorie">
+            <option value="">(Wszystkie)</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Sortowanie</label>
+        <select name="sort" class="form-select">
+            <option value="">Utworzone malejaco</option>
+            <option value="utworzone_rosnaco">Utworzone rosnaco</option>
+            <option value="termin_rosnaco">Termin rosnaco</option>
+            <option value="termin_malejaco">Termin malejaco</option>
+        </select>
+    </div>
+
+    <div class="col-md-3 d-flex align-items-end">
+        <button class="btn btn-outline-primary w-100" type="submit">Zastosuj</button>
+    </div>
+</form>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Tytuł</th>
+            <th>Status</th>
+            <th>Kategoria</th>
+            <th>Termin</th>
+            <th style="width:420px;">Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var z in Model)
+        {
+            <tr>
+                <td>
+                    <strong>@z.Tytul</strong>
+                    @if (z.CzyWykonane)
+                    {
+                        <span class="badge bg-success ms-2">Wykonane</span>
+                    }
+                </td>
+                <td>@z.Status</td>
+                <td>@(z.Kategoria?.Nazwa ?? "-")</td>
+                <td>@(z.TerminWykonania?.ToString("yyyy-MM-dd") ?? "-")</td>
+                <td>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Szczegoly" asp-route-id="@z.Id">Szczegóły</a>
+                    <a class="btn btn-sm btn-outline-warning" asp-action="Edytuj" asp-route-id="@z.Id">Edytuj</a>
+                    <a class="btn btn-sm btn-outline-danger" asp-action="Usun" asp-route-id="@z.Id">Usuń</a>
+
+                    <div class="mt-2">
+                        <div class="btn-group" role="group" aria-label="Zmiana statusu">
+
+                            <form asp-action="ZmienStatus" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@z.Id" />
+                                <input type="hidden" name="status" value="DoZrobienia" />
+                                <button type="submit"
+                                        class="btn btn-sm @(z.Status == StatusZadania.DoZrobienia ? "btn-primary" : "btn-outline-primary")">
+                                    Do zrobienia
+                                </button>
+                            </form>
+
+                            <form asp-action="ZmienStatus" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@z.Id" />
+                                <input type="hidden" name="status" value="WTrakcie" />
+                                <button type="submit"
+                                        class="btn btn-sm @(z.Status == StatusZadania.WTrakcie ? "btn-warning" : "btn-outline-warning")">
+                                    W trakcie
+                                </button>
+                            </form>
+
+                            <form asp-action="ZmienStatus" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@z.Id" />
+                                <input type="hidden" name="status" value="Zakonczone" />
+                                <button type="submit"
+                                        class="btn btn-sm @(z.Status == StatusZadania.Zakonczone ? "btn-success" : "btn-outline-success")">
+                                    Zakończone
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

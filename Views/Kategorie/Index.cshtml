@@ -1,0 +1,33 @@
+@model List<TaskManager.Models.Kategoria>
+
+@{
+    ViewData["Title"] = "Kategorie";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Kategorie</h1>
+    <a class="btn btn-primary" asp-action="Dodaj">+ Dodaj kategorię</a>
+</div>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Nazwa</th>
+            <th>Opis</th>
+            <th style="width:200px;">Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var k in Model)
+    {
+        <tr>
+            <td><strong>@k.Nazwa</strong></td>
+            <td>@k.Opis</td>
+            <td>
+                <a class="btn btn-sm btn-outline-warning" asp-action="Edytuj" asp-route-id="@k.Id">Edytuj</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Usun" asp-route-id="@k.Id">Usuń</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

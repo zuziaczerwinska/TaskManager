@@ -1,0 +1,34 @@
+@model TaskManager.Models.Zadanie
+
+@{
+    ViewData["Title"] = "Szczegóły zadania";
+}
+
+<h1>Szczegóły zadania</h1>
+
+<div class="card mt-3">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Tytul</h5>
+        <p class="card-text">@Model.Opis</p>
+
+        <dl class="row">
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">@Model.Status</dd>
+
+            <dt class="col-sm-3">Kategoria</dt>
+            <dd class="col-sm-9">@(Model.Kategoria?.Nazwa ?? "-")</dd>
+
+            <dt class="col-sm-3">Termin</dt>
+            <dd class="col-sm-9">@(Model.TerminWykonania?.ToString("yyyy-MM-dd") ?? "-")</dd>
+
+            <dt class="col-sm-3">Utworzone</dt>
+            <dd class="col-sm-9">@Model.DataUtworzenia.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</dd>
+
+            <dt class="col-sm-3">Wykonane</dt>
+            <dd class="col-sm-9">@(Model.CzyWykonane ? "Tak" : "Nie")</dd>
+        </dl>
+
+        <a class="btn btn-outline-warning" asp-action="Edytuj" asp-route-id="@Model.Id">Edytuj</a>
+        <a class="btn btn-outline-secondary" asp-action="Moje">Wróć</a>
+    </div>
+</div>

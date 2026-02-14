@@ -1,0 +1,61 @@
+@model List<TaskManager.Models.Uzytkownik>
+
+@{
+    Layout = "/Areas/Admin/Views/Shared/_AreaLayout.cshtml";
+    ViewData["Title"] = "Użytkownicy";
+}
+
+<h1>Użytkownicy</h1>
+
+<table class="table table-striped align-middle mt-3">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>ID</th>
+            <th>Zablokowany</th>
+            <th style="width:220px;">Akcje</th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.Email</td>
+            <td class="text-muted">@u.Id</td>
+            <td>
+                @if (u.CzyZablokowany)
+                {
+                    <span class="badge bg-danger">Tak</span>
+                }
+                else
+                {
+                    <span class="badge bg-success">Nie</span>
+                }
+            </td>
+            <td>
+                @if (u.CzyZablokowany)
+                {
+                    <form asp-area="Admin" asp-controller="Panel" asp-action="Odblokuj" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@u.Id" />
+                        <button class="btn btn-sm btn-success" type="submit">Odblokuj</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-area="Admin" asp-controller="Panel" asp-action="Zablokuj" method="post" class="d-inline">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@u.Id" />
+                        <button class="btn btn-sm btn-danger" type="submit">Zablokuj</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a class="btn btn-outline-secondary"
+   asp-area="Admin" asp-controller="Panel" asp-action="Index">
+   Wróć
+</a>

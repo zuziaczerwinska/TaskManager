@@ -1,0 +1,28 @@
+@model TaskManager.Models.Kategoria
+
+@{
+    ViewData["Title"] = "Usuń kategorię";
+}
+
+<h1>Usuń kategorię</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger mt-3">
+        @foreach (var e in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@e.ErrorMessage</div>
+        }
+    </div>
+}
+
+<div class="alert alert-danger mt-3">
+    Czy na pewno chcesz usunąć kategorię: <strong>@Model.Nazwa</strong>?
+</div>
+
+<form asp-action="Usun" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger" type="submit">Tak, usuń</button>
+    <a class="btn btn-outline-secondary" asp-action="Index">Anuluj</a>
+</form>

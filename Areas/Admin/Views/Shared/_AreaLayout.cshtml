@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-dark bg-dark px-3">
+    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+        TaskManager
+    </a>
+
+    <div class="text-light">
+        Panel administratora
+    </div>
+
+    <a class="btn btn-outline-light"
+       asp-area=""
+       asp-controller="Home"
+       asp-action="Index">
+        Wyjdź
+    </a>
+</nav>
+
+<div class="container mt-4">
+    @RenderBody()
+</div>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

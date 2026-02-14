@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Panel administratora";
+}
+@{
+    Layout = "/Areas/Admin/Views/Shared/_AreaLayout.cshtml";
+}
+
+
+<h1>Panel administratora</h1>
+
+<div class="row g-3 mt-3">
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="h6">Użytkownicy</div>
+            <div class="display-6">@ViewBag.LiczbaUzytkownikow</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="h6">Zadania</div>
+            <div class="display-6">@ViewBag.LiczbaZadan</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-3">
+            <div class="h6">Kategorie</div>
+            <div class="display-6">@ViewBag.LiczbaKategorii</div>
+        </div>
+    </div>
+</div>
+
+<div class="card p-3 mt-3">
+    <div class="h6 mb-2">Zadania wg statusu</div>
+    <ul class="mb-0">
+        <li>Do zrobienia: <strong>@ViewBag.ZadaniaDoZrobienia</strong></li>
+        <li>W trakcie: <strong>@ViewBag.ZadaniaWTrakcie</strong></li>
+        <li>Zakończone: <strong>@ViewBag.ZadaniaZakonczone</strong></li>
+    </ul>
+</div>
+
+<div class="mt-3">
+    <a class="btn btn-primary"
+       asp-area="Admin"
+       asp-controller="Panel"
+       asp-action="Uzytkownicy">
+        Zarządzaj użytkownikami
+    </a>
+</div>

@@ -1,0 +1,18 @@
+@model TaskManager.Models.Zadanie
+
+@{
+    ViewData["Title"] = "Usuń zadanie";
+}
+
+<h1>Usuń zadanie</h1>
+
+<div class="alert alert-danger mt-3">
+    Czy na pewno chcesz usunąć zadanie: <strong>@Model.Tytul</strong>?
+</div>
+
+<form asp-action="Usun" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger" type="submit">Tak, usuń</button>
+    <a class="btn btn-outline-secondary" asp-action="Moje">Anuluj</a>
+</form>

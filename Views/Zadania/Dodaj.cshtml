@@ -1,0 +1,46 @@
+@model TaskManager.Models.Zadanie
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Dodaj zadanie";
+}
+
+<h1>Dodaj zadanie</h1>
+
+<form asp-action="Dodaj" method="post" class="mt-3">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Tytuł</label>
+        <input asp-for="Tytul" class="form-control" />
+        <span asp-validation-for="Tytul" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Opis</label>
+        <textarea asp-for="Opis" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Opis" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Kategoria</label>
+        <select asp-for="KategoriaId" class="form-select"
+                asp-items="(ViewBag.Kategorie as IEnumerable<SelectListItem>)">
+            <option value="">(Brak)</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Termin wykonania</label>
+        <input asp-for="TerminWykonania" type="date" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Zapisz</button>
+    <a class="btn btn-outline-secondary" asp-action="Moje">Anuluj</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
