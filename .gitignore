@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+*.db
+app.db
+
+wwwroot/lib/
